@@ -9,7 +9,7 @@ Pickel Lab | Walker Department of Mechanical Engineering | The University of Tex
 **Graduate Student Mentor:** Junyi Lin  
 **Research Area:** Thermal/Fluid Systems
 
-> **Project status:** Early development / hardware communication testing. This repository is not yet a validated laser power control system.
+> **Project status:** Mentor-led preliminary feasibility testing, before the student research project begins. This repository is not yet a validated laser power control system.
 
 ## Overview
 
@@ -33,15 +33,54 @@ The ND filter model, sensor head specifications, laser wavelength, and usable po
 
 ## Project Roadmap
 
-| Stage | Research objectives | Target | Status |
-| --- | --- | --- | --- |
-| 0 — Orientation | Laboratory safety, Python, Git, and fundamental optics | Jan 22, 2027 | Planned |
-| 1 — Hardware Communication and Control | Develop ELL22 communication, angular positioning, position retrieval, and device status functions | Feb 12, 2027 | Planned |
-| 2 — Experimental Characterization and Calibration | Integrate PM100D2 measurements with ELL22 positioning; collect timestamped data and construct an angle–power calibration model | Mar 12, 2027 | Preliminary PM100D2 test scripts available |
-| 3 — Automated Laser Power Delivery | Develop inverse calibration, target-power control, and experimental performance validation | Apr 9, 2027 | Planned |
-| 4 — Validation and Documentation | Demonstrate the system, document its performance, and prepare the final presentation | Apr 26, 2027 | Planned |
+The student research project begins in the second week of the Spring 2027 semester (January 19–22). The first instructional week is reserved for students to settle into their courses. Dates below are flexible target windows, not rigid weekly deadlines. Core deliverables take precedence over bonus objectives.
 
-Dates are proposed project milestones and may be adjusted during the semester.
+### Preliminary Feasibility Testing — Graduate Student Mentor
+
+Before student onboarding, the mentor will verify hardware availability, safe optical setup, instrument communication, and preliminary feasibility of angle-dependent optical attenuation. The existing PM100D2 scripts in `testing/` are mentor-led proof-of-concept scripts, not student research deliverables or evidence of a fully validated system. ELL22 communication, combined instrument operation, and preliminary optical testing remain to be verified.
+
+| Stage | Research objectives | Target window | Status |
+| --- | --- | --- | --- |
+| Preliminary Feasibility Testing | Mentor-led hardware checks, communication proof of concept, safety preparation, and preliminary optical testing | Before Jan 19, 2027 | In progress |
+| 0 — Orientation and Training | Laboratory safety, research background, Python environment, Git, and fundamental optics | Jan 19–22 | Planned |
+| 1 — Hardware Communication and Control | Develop and test student-written ELL22 positioning and PM100D2 communication and optical power acquisition interfaces | Jan 25–Feb 19 | Planned |
+| 2 — Experimental Characterization and Calibration | Integrate both instruments, acquire timestamped angle–power data, and validate a calibration model | Feb 22–Mar 26 (excluding Spring Break) | Planned |
+| 3 — Automated Laser Power Delivery | Implement inverse calibration and basic target-power control; validate performance within the calibrated range | Mar 29–Apr 9 | Planned |
+| Buffer / Bonus Development | Resolve outstanding core tasks first; pursue optional extensions only if the core system is validated | Apr 12–16 | Reserved |
+| Final Documentation and Presentation | Complete documentation, performance summary, presentation, and software handover | Apr 19–26 | Planned |
+
+### Week-by-week plan
+
+| Academic week | Dates | Research tasks / expected outcome |
+| --- | --- | --- |
+| 1 | Jan 11–15 | No required FIRE activities. |
+| 2 | Jan 19–22 | Kickoff, project introduction, required safety training, Python and Git setup. |
+| 3 | Jan 25–29 | Review both instruments, communication protocols, and basic Python interfaces; establish initial connections. |
+| 4 | Feb 1–5 | Develop ELL22 angular positioning and PM100D2 power acquisition functions. |
+| 5 | Feb 8–12 | Continue both hardware modules; test positioning, wavelength configuration, readback, error handling, and safe operating limits. |
+| 6 | Feb 15–19 | Flexible hardware troubleshooting and validation; demonstrate both communication interfaces. |
+| 7 | Feb 22–26 | Integrate both devices and develop timestamped step-and-measure acquisition. |
+| 8 | Mar 1–5 | Conduct preliminary calibration scans and refine the measurement procedure. |
+| 9 | Mar 8–12 | Acquire repeat calibration data and begin analysis. |
+| 10 | Mar 15–20 | Spring Break — no required research activities. |
+| 11 | Mar 22–26 | Calibration completion, repeatability assessment, model validation, and catch-up time. |
+| 12 | Mar 29–Apr 2 | Implement inverse calibration and basic target-power control. |
+| 13 | Apr 5–9 | Validate target-power accuracy and repeatability; refine the core controller. |
+| 14 | Apr 12–16 | Reserved for delays, troubleshooting, additional validation, or bonus work. |
+| 15 | Apr 19–23 | Complete documentation, organize results, and prepare the final presentation. |
+| 16 | Apr 26 | Proposed final demonstration and handover, subject to the FIRE program schedule. |
+
+The schedule follows the [UT Austin academic calendar](https://registrar.utexas.edu/calendars/26-27). The final FIRE presentation date is subject to program confirmation. Documentation should be maintained throughout the semester.
+
+### Bonus Objectives (Optional)
+
+The following are not required for successful project completion. Select only those that fit the students' interests, available time, equipment, and mentor approval after the core system is validated.
+
+- Programmable time-dependent power profiles (steps, ramps, or dwell periods).
+- A graphical user interface (GUI).
+- Closed-loop power regulation, if a suitable continuous optical sampling configuration is available.
+- Integration with the laboratory's existing ScopeFoundry platform.
+- Supervised integration into the crystallization setup and exploratory crystallization experiments, subject to sample-plane power verification and experimental readiness.
 
 ### System concept
 
@@ -63,7 +102,7 @@ During calibration, the power meter measures the transmitted beam at a defined m
 
 ## Repository Structure
 
-Currently available test scripts:
+Currently available mentor-led preliminary feasibility test scripts:
 
 ```text
 FIRE-Laser-Power-Control/
@@ -130,9 +169,9 @@ The current scripts explicitly use the PyVISA-py backend (`@py`). USB access dep
 3. Keep the laser off for initial communication testing.
 4. Open a terminal in the repository root and activate the Python environment.
 
-## PM100D2 Communication Tests
+## Preliminary Feasibility Testing — PM100D2
 
-Run the following scripts in order.
+These scripts were developed by the graduate student mentor to investigate instrument communication before the semester. They are reference and diagnostic tools, not a substitute for student-written hardware modules. Run the following scripts in order.
 
 | Script | Purpose |
 | --- | --- |
@@ -202,7 +241,7 @@ theta_target = f_inverse(P_target)
 
 where `P` is optical power and `theta` is filter angular position. Inverse interpolation will be restricted to a validated monotonic calibration region; extrapolation beyond the calibrated power range is not permitted.
 
-The primary deliverable is calibration-based feedforward control. Closed-loop feedback, programmable power profiles, graphical interfaces, and ScopeFoundry integration are potential stretch goals.
+The primary deliverable is validated calibration-based feedforward control within a defined measurement plane and operating range. Closed-loop feedback, programmable power profiles, graphical interfaces, ScopeFoundry integration, and actual crystallization experiments are optional bonus objectives, not requirements for successful project completion.
 
 ## Troubleshooting
 
@@ -245,7 +284,7 @@ Students are expected to develop and understand their own implementations, docum
 - Do not commit credentials, personal identifiers, restricted laboratory information, or unapproved experimental data.
 - Review and test changes before merging into `main`.
 
-## Expected Deliverables
+## Core Expected Deliverables
 
 - Reusable ELL22 and PM100D2 communication modules.
 - Synchronized angular position–power measurement program.
